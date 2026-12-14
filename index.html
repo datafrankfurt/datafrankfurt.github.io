@@ -4,39 +4,98 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Data Frankfurt · Eduardo Garcia</title>
-  <meta name="description" content="The working board of Eduardo Garcia: data projects, experiments and writing from Frankfurt am Main.">
+  <meta name="description" content="Data projects, experiments and writing by Eduardo Garcia, Frankfurt am Main.">
   <meta property="og:title" content="Data Frankfurt">
   <meta property="og:description" content="Data projects, experiments and writing by Eduardo Garcia, Frankfurt am Main.">
   <meta property="og:url" content="https://datafrankfurt.de/">
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e161d" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="viewport" class="viewport" aria-label="Project board">
-    <div id="board" class="board">
-      <svg id="wires" class="wires" aria-hidden="true"></svg>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="./" aria-label="Data Frankfurt, home">
+        <img src="assets/logo-tile.svg" width="32" height="32" alt="">
+        <span>DataFrankfurt</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#writing">Writing</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
-  </div>
+  </header>
 
-  <main id="list" class="list" hidden></main>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero__inner">
+        <div>
+          <p class="eyebrow" id="hero-eyebrow">Eduardo Garcia · Frankfurt am Main</p>
+          <h1 class="display" id="hero-title">Data Frankfurt</h1>
+          <p class="lede" id="hero-lede">Projects, experiments and writing about data, from Frankfurt am Main.</p>
+          <p class="intro" id="hero-intro"></p>
+          <div class="actions" id="hero-actions">
+            <a class="btn btn--primary" href="#projects">See the projects</a>
+          </div>
+        </div>
+        <dl class="facts" id="facts" aria-label="At a glance"></dl>
+      </div>
+    </section>
 
-  <nav class="toolbar" aria-label="Board controls">
-    <button type="button" data-action="zoom-out" aria-label="Zoom out">&minus;</button>
-    <output id="zoomlevel" aria-live="polite">100%</output>
-    <button type="button" data-action="zoom-in" aria-label="Zoom in">+</button>
-    <button type="button" data-action="fit">Fit to screen</button>
-    <button type="button" data-action="view" aria-pressed="false">List view</button>
-  </nav>
+    <section id="projects" class="section">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow">Work</p>
+          <h2 class="heading-lg">Projects</h2>
+        </header>
+        <nav class="area-nav" id="area-nav" aria-label="Project areas"></nav>
+        <div id="areas"></div>
+      </div>
+    </section>
+
+    <section id="writing" class="section section--sunken">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow">Writing</p>
+          <h2 class="heading-lg">Posts</h2>
+          <p class="caption" id="writing-caption"></p>
+        </header>
+        <div id="posts"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow">Contact</p>
+          <h2 class="heading-lg">Find me</h2>
+        </header>
+        <ul class="contact" id="contact-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span class="brand brand--small"><img src="assets/logo-tile.svg" width="20" height="20" alt=""> DataFrankfurt</span>
+      <span class="muted">© <span id="year">2026</span> Eduardo Garcia · Frankfurt am Main</span>
+      <a href="impressum.html">Impressum</a>
+    </div>
+  </footer>
 
   <noscript>
-    <p class="noscript">Data Frankfurt is the project board of Eduardo Garcia. Turn on JavaScript to see it, or visit
+    <p class="wrap noscript">Turn on JavaScript to see the projects, or visit
       <a href="https://github.com/egarcia00">github.com/egarcia00</a>.</p>
   </noscript>
 
   <script src="data.js"></script>
-  <script src="board.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>
