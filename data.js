@@ -22,7 +22,7 @@ window.SITE = {
     intro: "I like turning messy data into something people can see and use: sports networks, portfolio simulators, data contracts. This is where it all lives.",
     links: [
       { label: "LinkedIn", handle: "eduardo-at-datafrankfurt", url: "https://www.linkedin.com/in/eduardo-at-datafrankfurt/" },
-      { label: "GitHub",   handle: "egarcia00",               url: "https://github.com/egarcia00" }
+      { label: "GitHub",   handle: "datafrankfurt",           url: "https://github.com/datafrankfurt" }
     ]
   },
 
