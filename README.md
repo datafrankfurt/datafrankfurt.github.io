@@ -6,7 +6,9 @@ The website of Data Frankfurt, Eduardo Garcia's site about data governance, with
 
 Everything shown on the home page lives in **`data.js`**:
 
-- **Change the featured project**: edit `feature`. It holds the summary, the three key numbers shown in the hero, the buttons, the "What it demonstrates" list, the data flow stages and the data sources.
+- **Change the featured project**: edit `feature`. It holds the summary, the three key numbers shown in the hero, the buttons and the data sources. The project is shown as a split screen: a text panel on the left and a clickable graph on the right.
+  - `graph.nodes` are the boxes (`col` picks the column, `body` is the text shown when it's clicked), `graph.edges` are the data flows (solid lines) and `graph.links` the governance links (dashed, shown when something is picked).
+  - `capabilities` are the "Explore" topics above the graph; `nodes` lists the boxes each topic lights up.
 - **Add a LinkedIn post**: add an entry to `posts` (there's a commented example in the file). The "First posts are on their way" note disappears once there is one.
 - **Change the intro or contact links**: edit `site`.
 
