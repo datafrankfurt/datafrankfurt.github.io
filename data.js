@@ -17,6 +17,8 @@ window.SITE = {
     owner: "Eduardo Garcia",
     location: "Frankfurt am Main",
     headline: "Projects, experiments and writing about data, from Frankfurt am Main.",
+    // Legal notice, linked from the footer and the contact section
+    impressum: "https://versteckmich.de/datafrankfurt/impressum",
     intro: "I like turning messy data into something people can see and use: sports networks, portfolio simulators, data contracts. This is where it all lives.",
     links: [
       { label: "LinkedIn", handle: "eduardo-at-datafrankfurt", url: "https://www.linkedin.com/in/eduardo-at-datafrankfurt/" },

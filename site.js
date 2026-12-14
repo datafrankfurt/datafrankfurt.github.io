@@ -160,7 +160,7 @@
   }
 
   // ---------- contact ----------
-  site.links.concat([{ label: "Impressum", handle: "Legal notice", url: "impressum.html" }]).forEach(function (l) {
+  site.links.concat([{ label: "Impressum", handle: "Legal notice", url: site.impressum || "impressum.html" }]).forEach(function (l) {
     var li = el("li");
     var a = link(l.url, null, "contact__item");
     a.appendChild(el("span", "label", l.label));
@@ -169,6 +169,10 @@
     $("contact-list").appendChild(li);
   });
 
+  if (site.impressum) {
+    var imp = $("footer-impressum");
+    imp.href = site.impressum; imp.target = "_blank"; imp.rel = "noopener";
+  }
   $("year").textContent = new Date().getFullYear();
 
   // ---------- image lightbox ----------
