@@ -1,14 +1,10 @@
 /*
   Everything shown on datafrankfurt.de lives here. Edit this file to change the site.
 
-  site      – name, intro text and the links in the header and contact section
-  areas     – the project sections, in the order they appear on the page
-  projects  – one entry per project; `area` says which section it goes in
-  posts     – LinkedIn posts for the Writing section (newest first)
-
-  A project can show a screenshot (image + alt). Without one it shows a small
-  drawing instead: glyph = "network" | "bars" | "line" | "flow" | "grid" | "matrix".
-  `figure` adds an extra captioned screenshot under the card.
+  site     – name, intro text and the links in the header and contact section
+  feature  – the one featured project: summary, key numbers, links, what it shows,
+             how the data flows, and its sources
+  posts    – LinkedIn posts for the Writing section (newest first)
 */
 
 window.SITE = {
@@ -16,78 +12,118 @@ window.SITE = {
     name: "Data Frankfurt",
     owner: "Eduardo Garcia",
     location: "Frankfurt am Main",
-    headline: "Projects, experiments and writing about data, from Frankfurt am Main.",
+    headline: "Data governance on Google Cloud, built on real European banking data.",
     // Legal notice, linked from the footer and the contact section
     impressum: "https://versteckmich.de/datafrankfurt/impressum",
-    intro: "I like turning messy data into something people can see and use: sports networks, portfolio simulators, data contracts. This is where it all lives.",
+    intro: "Banks have to know where every figure comes from, what it means and who is responsible for it. I build the setup that makes that possible: ownership, definitions, classification, access control, data quality and lineage, all as code.",
     links: [
       { label: "LinkedIn", handle: "eduardo-at-datafrankfurt", url: "https://www.linkedin.com/in/eduardo-at-datafrankfurt/" },
       { label: "GitHub",   handle: "datafrankfurt",           url: "https://github.com/datafrankfurt" }
     ]
   },
 
-  areas: [
-    { id: "sports",   title: "Sports analytics",    caption: "Basketball, networks and play-by-play data" },
-    { id: "finance",  title: "Finance & investing", caption: "Portfolios, risk and simulation" },
-    { id: "products", title: "Data products & AI",  caption: "Tools built for teams that run on data" },
-    { id: "lab",      title: "Experiments",         caption: "Small things built out of curiosity" }
-  ],
+  feature: {
+    id: "lakehouse",
+    eyebrow: "Google Cloud · Knowledge Catalog (Dataplex) · BigQuery · Terraform",
+    title: "A governed lakehouse for EU banking data",
+    summary: "A small, complete and reproducible data governance setup on real European supervisory data: the governance work a bank needs before any analytics or AI project. It builds from scratch in Frankfurt (europe-west3) in about 30 minutes and costs a few euros.",
 
-  projects: [
-    // ---- Sports analytics ------------------------------------------------
-    { id: "knicks", area: "sports", featured: true,
-      image: "assets/knicks-hero.jpg", alt: "The Network Is The Offense: Knicks assist network over the app's title",
-      title: "The Network Is The Offense",
-      body: "Every made basket of the Knicks' 2026 playoff run, mapped as an assist network: node size is points scored, every edge is a pass that became a bucket.",
-      tags: ["NBA", "Network analysis", "Cloud Run"],
-      url: "https://knicks-playoff-run-362940142596.europe-west3.run.app/",
-      cta: "Open the app",
-      figure: { image: "assets/knicks-series.jpg", alt: "Round 1 summary: Knicks beat Atlanta 4-2",
-                caption: "Round 1: four rounds, one pattern" } },
+    // Shown in the hero and at the top of the project
+    facts: [
+      { value: "~120", label: "EU banks" },
+      { value: "24",   label: "Glossary terms" },
+      { value: "26",   label: "Quality rules" }
+    ],
 
-    // ---- Finance ---------------------------------------------------------
-    { id: "portopt", area: "finance",
-      image: "assets/portfolio-frontier.png", alt: "Scatter of simulated portfolios by risk and return: a star marks the mix with the most growth per unit of risk, a horizontal line what the S&P 500 grew, a vertical line the lowest risk found",
-      title: "Portfolio optimisation",
-      body: "Can 20 assets beat the index? Apple, Costco, gold, oil, water and more, split 10,000 ways to find the mix with the most growth for the least risk. Re-simulated every trading day on five years of prices and compared with the S&P 500. Try your own split.",
-      tags: ["Optimisation", "20 assets", "Cloud Run", "Daily refresh"],
-      url: "https://portfolio-optimization-362940142596.europe-west3.run.app/",
-      cta: "Open the app" },
+    links: [
+      { label: "View on GitHub",  url: "https://github.com/datafrankfurt/dataplex-governed-lakehouse", primary: true },
+      { label: "EU bank lookup app", url: "https://datafrankfurt.de/dataplex-governed-lakehouse/" },
+      { label: "Read the case study", url: "https://github.com/datafrankfurt/dataplex-governed-lakehouse/blob/main/docs/case-study.md" }
+    ],
 
-    { id: "portsim", area: "finance", glyph: "line",
-      title: "Portfolio simulator",
-      body: "A notebook for simulating how a stock portfolio could perform.",
-      tags: ["Simulation", "Jupyter"],
-      url: "https://github.com/egarcia00/Portfolio_Simulator" },
+    // The explorable graph. Columns left to right; each node sits in one column.
+    // kind is shown above the node's title in the detail panel.
+    graph: {
+      columns: ["Public sources", "Raw zone", "Curated zone", "Knowledge Catalog"],
+      nodes: [
+        { id: "eba",   col: 0, label: "EBA Transparency Exercise 2025", kind: "Public source",
+          body: "Bank-level capital, leverage, P&L and balance sheet for about 120 EU banks, reference dates September 2024 to June 2025." },
+        { id: "gleif", col: 0, label: "GLEIF LEI data", kind: "Public source · CC0",
+          body: "Legal names, legal forms, addresses, registration status and parent relationships for the same banks." },
+        { id: "esef",  col: 0, label: "ESEF annual reports", kind: "Public source",
+          body: "IFRS consolidated statements from the listed banks' annual reports, as xBRL-JSON from filings.xbrl.org." },
 
-    // ---- Data products & AI ----------------------------------------------
-    { id: "dch", area: "products",
-      image: "assets/datacontracthub.jpg", alt: "DataContractHub demo page: Automate data contracts at scale with AI",
-      title: "DataContractHub",
-      body: "A multi-agent AI system that drafts and manages ODCS-compliant data contracts. Built for a hackathon.",
-      tags: ["AI agents", "Data contracts"],
-      url: "https://github.com/egarcia00/DataContractHub" },
+        { id: "gcs",   col: 1, label: "Cloud Storage bucket", kind: "Raw zone",
+          body: "Every file exactly as delivered, kept for audit and reprocessing." },
+        { id: "raw",   col: 1, label: "finance_raw", code: true, kind: "Raw zone · BigQuery",
+          body: "The landed files as tables, every column a string. Typing and cleaning happen on the way to the curated zone." },
 
-    { id: "crm", area: "products",
-      image: "assets/crm.jpg", alt: "Streamlit CRM dashboard with customer list and assets-under-management timeline",
-      title: "Streamlit CRM",
-      body: "A CRM dashboard with assets-under-management timelines, customer comments and a Snowflake-ready data layer.",
-      tags: ["Streamlit", "Snowflake"],
-      url: "https://github.com/egarcia00/StreamlitCRM" },
+        { id: "dim",   col: 2, label: "dim_reporting_entity", code: true, kind: "Curated · Public",
+          body: "One row per LEI: the EBA bank list enriched with GLEIF legal name, legal form, addresses, registration status and ultimate parent." },
+        { id: "fct",   col: 2, label: "fct_supervisory_metric", code: true, kind: "Curated · Public",
+          body: "One row per bank, period, item and breakdown. Typed EBA facts: amounts in EUR million, ratios as fractions." },
+        { id: "item",  col: 2, label: "dim_supervisory_item", code: true, kind: "Curated · Public",
+          body: "The dictionary of EBA item codes, with the unit of each." },
+        { id: "kpi",   col: 2, label: "rpt_bank_capital_kpis", code: true, kind: "Curated · Internal",
+          body: "One row per bank and reference date: CET1, Tier 1, total capital and leverage ratios, TREA, total assets and P&L." },
+        { id: "arf",   col: 2, label: "fct_annual_report_fact", code: true, kind: "Curated · Public",
+          body: "Numeric facts from each listed bank's latest ESEF annual report." },
+        { id: "bs",    col: 2, label: "rpt_bank_balance_sheet", code: true, kind: "Curated · Public",
+          body: "Headline IFRS balance sheet and P&L per bank and fiscal year, with the EBA total assets alongside to reconcile the two sources." },
+        { id: "cov",   col: 2, label: "client_coverage", code: true, kind: "Curated · Restricted · synthetic",
+          body: "A synthetic internal table: relationship manager, internal rating and credit limit per bank. Its sensitive columns are protected by policy tags." },
 
-    // ---- Experiments -----------------------------------------------------
-    { id: "gametheory", area: "lab", glyph: "matrix",
-      title: "Game theory simulations",
-      body: "Game theory simulations in a notebook, inspired by Veritasium's video on the topic.",
-      tags: ["Simulation", "Jupyter"],
-      url: "https://github.com/egarcia00/GameTheory_Veritasium" },
+        { id: "glossary", col: 3, label: "Business glossary", kind: "Knowledge Catalog",
+          body: "24 terms in 5 categories, such as CET1 ratio, TREA, leverage ratio, total equity and LEI, with CRR, IFRS and ISO references. 38 links connect terms to the columns they define." },
+        { id: "aspects",  col: 3, label: "Ownership aspects", kind: "Knowledge Catalog",
+          body: "Owner, steward, source, refresh, classification, regulation, retention and licence on every table. Critical data elements are flagged per column, BCBS 239 style." },
+        { id: "policy",   col: 3, label: "Policy tags", kind: "Knowledge Catalog",
+          body: "A four-level classification: Public, Internal, Confidential, Restricted. The top two are enforced per column, so the same query is denied to an analyst and returns rows for a steward." },
+        { id: "dq",       col: 3, label: "Quality scans", kind: "Knowledge Catalog",
+          body: "26 rules in 4 scans: keys, formats, referential integrity, the capital stack, the CRR 4.5% minimum, the accounting identity and a cross-source reconciliation. Data profiles too." },
+        { id: "lineage",  col: 3, label: "Lineage", kind: "Knowledge Catalog",
+          body: "Captured automatically for every SQL transformation, from the raw files to each curated table." }
+      ],
+      // data flows (solid lines)
+      edges: [
+        ["eba", "gcs"], ["gleif", "gcs"], ["esef", "gcs"], ["gcs", "raw"],
+        ["raw", "dim"], ["raw", "fct"], ["raw", "arf"],
+        ["fct", "item"], ["fct", "kpi"], ["dim", "kpi"], ["dim", "cov"],
+        ["arf", "bs"], ["dim", "bs"], ["kpi", "bs"]
+      ],
+      // governance links (dashed lines)
+      links: [
+        ["dim", "glossary"], ["kpi", "glossary"], ["fct", "glossary"], ["bs", "glossary"],
+        ["dim", "aspects"], ["fct", "aspects"], ["kpi", "aspects"], ["bs", "aspects"], ["cov", "aspects"],
+        ["cov", "policy"],
+        ["dim", "dq"], ["fct", "dq"], ["kpi", "dq"], ["bs", "dq"],
+        ["dim", "lineage"], ["fct", "lineage"], ["kpi", "lineage"], ["bs", "lineage"]
+      ]
+    },
 
-    { id: "nodo", area: "lab", glyph: "grid",
-      title: "Nodo & Company website",
-      body: "The website for Nodo and Company.",
-      tags: ["Web"],
-      url: "https://github.com/egarcia00/nodo-and-company-website" }
-  ],
+    // Topics above the graph: each one lights up its part of the graph
+    capabilities: [
+      { title: "Zones",          nodes: ["gcs", "raw", "dim", "fct", "item", "kpi", "arf", "bs", "cov"],
+        body: "One Dataplex lake for the finance domain: a raw zone keeps data as delivered, a curated zone holds typed, documented tables." },
+      { title: "Glossary",       nodes: ["glossary", "dim", "fct", "kpi", "bs"],
+        body: "24 business terms with regulatory references, each linked to the columns that implement it, so a CET1 ratio means the same thing everywhere." },
+      { title: "Ownership",      nodes: ["aspects", "dim", "fct", "kpi", "bs", "cov"],
+        body: "Every table says who owns it, who looks after it, where it comes from, how often it refreshes and which regulation applies." },
+      { title: "Access control", nodes: ["policy", "cov"],
+        body: "Confidential and Restricted columns are protected by policy tags. The demo runs one query as an analyst (denied) and as a steward (allowed)." },
+      { title: "Data quality",   nodes: ["dq", "dim", "fct", "kpi", "bs"],
+        body: "26 rules check completeness, validity, uniqueness, consistency and regulatory minimums, and reconcile the annual reports with the EBA data." },
+      { title: "Lineage",        nodes: ["eba", "gleif", "esef", "gcs", "raw", "dim", "fct", "kpi", "arf", "bs", "lineage"],
+        body: "Every figure can be traced back to the file it came from. Terraform, SQL and YAML live in Git, so each change is reviewable." }
+    ],
+
+    sources: [
+      { name: "EBA EU-wide Transparency Exercise 2025", note: "Capital, leverage, P&L and balance sheet of about 120 EU banks", url: "https://www.eba.europa.eu/risk-and-data-analysis/risk-analysis/eu-wide-transparency-exercise" },
+      { name: "GLEIF LEI data", note: "Legal names, legal forms, addresses and parent relationships (CC0)", url: "https://www.gleif.org/en/lei-data/gleif-golden-copy" },
+      { name: "ESEF annual financial reports", note: "IFRS balance sheets of the listed banks, via filings.xbrl.org", url: "https://filings.xbrl.org/docs/about" }
+    ],
+    sourcesNote: "The internal client table is synthetic: placeholder names, example.com e-mails and generated ratings. It contains no real bank-internal information."
+  },
 
   // ---- Writing -------------------------------------------------------------
   // Example post:
